@@ -1,0 +1,19 @@
+$kind: http-request
+id: 01e6982511c3d494df47ce71
+order: 1000
+method: GET
+url: '{{baseUrl}}/users'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('retorna uma lista de usuarios', () => {
+        const users = pm.response.json();
+        pm.expect(users).to.be.an('array');
+        pm.expect(users.length).to.be.greaterThan(0);
+        users.forEach((u) => {
+          pm.expect(u).to.have.property('id');
+          pm.expect(u).to.have.property('email');
+        });
+      });
+    language: text/javascript

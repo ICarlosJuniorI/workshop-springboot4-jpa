@@ -1,0 +1,9 @@
+workspace:
+  id: a24eda66-0956-4966-b2d6-1f5939f376f5
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Course API: 9101260-15502272-d5da-46fe-95fb-8f0bf8465622
+  environments:
+    ../postman/environments/Local.environment.yaml: 9101260-44292c61-4808-439b-813f-da98e75f0069
