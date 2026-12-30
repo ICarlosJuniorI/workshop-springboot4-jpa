@@ -1,0 +1,21 @@
+$kind: http-request
+id: 9101260-079ff20c-4709-4c35-8184-7411e1f0d473
+order: 3000
+method: GET
+url: '{{baseUrl}}/orders'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status 200', () => pm.response.to.have.status(200));
+      pm.test('retorna uma lista de pedidos', () => {
+        const orders = pm.response.json();
+        pm.expect(orders).to.be.an('array');
+        pm.expect(orders.length).to.be.greaterThan(0);
+        orders.forEach((o) => {
+          pm.expect(o).to.have.property('id');
+          pm.expect(o).to.have.property('moment');
+          pm.expect(o).to.have.property('client');
+          pm.expect(o.client).to.have.property('id');
+        });
+      });
+    language: text/javascript
