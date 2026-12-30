@@ -8,8 +8,8 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
-@Setter
 @Getter
+@Setter
 @Entity
 @Table(name = "tb_user")
 public class User implements Serializable {
